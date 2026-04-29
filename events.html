@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#e1fdff",
+                        "error-container": "#93000a",
+                        "on-surface": "#dce4e4",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "tertiary-fixed": "#00fdf0",
+                        "surface-container-lowest": "#080f10",
+                        "surface-dim": "#0d1515",
+                        "outline": "#849495",
+                        "primary-fixed-dim": "#00dbe7",
+                        "surface": "#0d1515",
+                        "on-error": "#690005",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#151d1e",
+                        "surface-variant": "#2e3637",
+                        "secondary-fixed": "#e9ddff",
+                        "on-secondary": "#3c0090",
+                        "surface-bright": "#333b3b",
+                        "on-secondary-fixed": "#23005b",
+                        "surface-tint": "#00dbe7",
+                        "on-primary": "#00363a",
+                        "tertiary-fixed-dim": "#00ded2",
+                        "primary-container": "#00f2ff",
+                        "outline-variant": "#3a494b",
+                        "secondary": "#d1bcff",
+                        "surface-container-high": "#232b2c",
+                        "on-error-container": "#ffdad6",
+                        "secondary-container": "#7000ff",
+                        "inverse-primary": "#00696f",
+                        "on-secondary-fixed-variant": "#5700c9",
+                        "on-secondary-container": "#ddcdff",
+                        "on-primary-container": "#006a71",
+                        "on-surface-variant": "#b9cacb",
+                        "on-tertiary-fixed": "#00201e",
+                        "tertiary": "#d8fffa",
+                        "on-tertiary-fixed-variant": "#00504b",
+                        "surface-container-highest": "#2e3637",
+                        "inverse-on-surface": "#2a3232",
+                        "tertiary-container": "#00f4e8",
+                        "on-tertiary-container": "#006b65",
+                        "primary-fixed": "#74f5ff",
+                        "on-background": "#dce4e4",
+                        "on-tertiary": "#003734",
+                        "on-primary-fixed": "#002022",
+                        "background": "#0d1515",
+                        "surface-container": "#192122",
+                        "inverse-surface": "#dce4e4",
+                        "on-primary-fixed-variant": "#004f54"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "16px",
+                        "stack-md": "32px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "stack-lg": "80px",
+                        "margin-x": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "display-xl": ["Space Grotesk"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-caps": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(13, 21, 21, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .neon-border-glow:hover {
+            border-color: #00f2ff;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] rounded-lg border border-white/10 bg-slate-950/40 backdrop-blur-lg flex justify-between items-center px-8 py-3 z-50 font-space-grotesk tracking-tight shadow-[0_0_30px_rgba(0,242,255,0.15)] border-b border-white/5">
+<div class="text-2xl font-black italic text-cyan-400 drop-shadow-[0_0_10px_rgba(0,242,255,0.5)]">TechnoMinds</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-400 hover:text-white transition-all duration-300 ease-in-out hover:scale-105" href="/#domains">Domains</a>
+<a class="text-slate-400 hover:text-white transition-all duration-300 ease-in-out hover:scale-105" href="/projects.html">Projects</a>
+<a class="text-cyan-400 border-b-2 border-cyan-400 pb-1 transition-all duration-300 ease-in-out hover:scale-105" href="/events.html">Events</a>
+<a class="text-slate-400 hover:text-white transition-all duration-300 ease-in-out hover:scale-105" href="/team.html">Team</a>
+<a class="text-slate-400 hover:text-white transition-all duration-300 ease-in-out hover:scale-105" href="/contact.html">Contact</a>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-bold hover:scale-105 hover:shadow-[0_0_20px_rgba(0,242,255,0.3)] transition-all duration-300 ease-in-out">Join Club</button>
+</nav>
+<main class="relative pt-32 overflow-hidden">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-[500px] bg-gradient-to-b from-primary-container/10 to-transparent blur-[120px] -z-10 opacity-30"></div>
+<section class="max-w-7xl mx-auto px-margin-x mb-stack-lg">
+<div class="max-w-3xl">
+<span class="font-label-caps text-primary-container tracking-widest uppercase mb-4 block">Event Horizon</span>
+<h1 class="font-display-xl text-display-xl mb-6 text-white">Engineering <span class="text-primary-container text-glow">The Future</span> of Tech.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">Join our elite community for high-octane hackathons, deep-dive workshops, and visionary tech summits. Precise execution. Infinite innovation.</p>
+</div>
+</section>
+<section class="max-w-7xl mx-auto px-margin-x mb-stack-lg">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<div class="md:col-span-8 group relative overflow-hidden rounded-xl glass-panel p-10 border border-white/10 hover:border-primary-container/50 transition-all duration-500">
+<div class="absolute top-0 right-0 p-8">
+<span class="bg-primary-container text-on-primary-container px-4 py-1 rounded-full font-bold text-xs uppercase tracking-tighter">Featured</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-3 text-primary-container mb-4">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-caps">OCTOBER 24-26, 2024</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-white mb-6">NeuralNexus <span class="text-primary-container italic">Global Hackathon</span></h2>
+<p class="text-on-surface-variant font-body-md mb-8 max-w-lg">A 48-hour sprint building decentralized AI agents. Collaborate with top engineers and compete for $15k in cloud credits and hardware.</p>
+<div class="flex items-center gap-6">
+<button class="bg-primary-container text-on-primary-container px-8 py-3 rounded-lg font-bold hover:scale-105 transition-transform flex items-center gap-2">
+                                Register Now
+                                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<span class="text-on-surface-variant font-label-caps">124 Spots Remaining</span>
+</div>
+</div>
+<div class="absolute inset-0 -z-10 opacity-20 group-hover:opacity-30 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="Cyber-tech server room background with blue neon light pulses and circuit board textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8TSUCAOYiURxi26XGvmgxxYBfhYn8p40KQB6s-k40UPU4hvNl2boiBOpgUjggDNg27sRYciNY_l4_pP0S2rzJS67sXOQUzJY3LS-S3_jIYZlYZpqorrLivi8MoGvHflYi7ByDdPtmD-d0N02sUUIhyA5mZKu7vY9zkea73iqekuw3ejGPGeaxMcVBs1KR6Jwp3gif0QYRCDisJ_2M0LKaf3src-hgpIlvr2zxpYIU7mSVGYIrwupTx6-jgdynYR8fPdbBLjn5PRw"/>
+</div>
+</div>
+<div class="md:col-span-4 flex flex-col gap-8">
+<div class="glass-panel p-8 rounded-xl border border-white/10 hover:border-primary-container/50 transition-all duration-500 flex flex-col justify-between h-full group">
+<div>
+<div class="flex items-center gap-2 text-tertiary-container mb-4">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-label-caps">Workshop</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-white mb-2">Zero Knowledge Mastery</h3>
+<p class="text-on-surface-variant text-sm">Deep dive into cryptographic proofs for private computation.</p>
+</div>
+<div class="mt-8 flex justify-between items-center">
+<span class="text-primary-container font-bold">Nov 12</span>
+<button class="border border-primary-container/30 text-primary-container px-4 py-2 rounded text-sm font-bold group-hover:bg-primary-container group-hover:text-on-primary-container transition-all">Enroll</button>
+</div>
+</div>
+<div class="glass-panel p-8 rounded-xl border border-white/10 hover:border-primary-container/50 transition-all duration-500 flex flex-col justify-between h-full group">
+<div>
+<div class="flex items-center gap-2 text-secondary mb-4">
+<span class="material-symbols-outlined" data-icon="robot_2">robot_2</span>
+<span class="font-label-caps">Tech Talk</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-white mb-2">Robotics in 2026</h3>
+<p class="text-on-surface-variant text-sm">Guest speaker from Tesla Bot engineering team.</p>
+</div>
+<div class="mt-8 flex justify-between items-center">
+<span class="text-primary-container font-bold">Nov 18</span>
+<button class="border border-primary-container/30 text-primary-container px-4 py-2 rounded text-sm font-bold group-hover:bg-primary-container group-hover:text-on-primary-container transition-all">RSVP</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-7xl mx-auto px-margin-x mb-stack-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-white mb-2">Upcoming Pipeline</h2>
+<p class="text-on-surface-variant">The next wave of technological evolution starts here.</p>
+</div>
+<div class="flex gap-4">
+<button class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="group cursor-pointer">
+<div class="relative h-64 mb-6 rounded-xl overflow-hidden glass-panel">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Vibrant tech circuit board with glowing neon pathways and macro focus on electronic components" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB13EKCIB2QO-8BaoiQJ5OB3YmfkdHVdpUMmngrjVnUfAa23MgfM4BXs4GrOrCE8v4ubERpxRIGg2bsgngXOv-tPsg6phirjUQLyYRvOQYaRYeSNjz_jmD5mx8qWBWsJW41eKgC1Krl27KJ3fS4v2QouU6StjjZtKVX4mUwi1L4g9s7qpfYeIoLwfWxFqBDrZWJ2Coj_pEJ9A9iiShTEvL-uTUivjVhnzjTmh6POjn3sXwosjAMkwELlE7G-51gca3Ms35jVYT4AEI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+</div>
+<div class="px-2">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-caps text-primary-container">Cloud Arch</span>
+<span class="text-on-surface-variant text-sm">Dec 05</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-white mb-3 group-hover:text-primary-container transition-colors">Serverless Edge Summit</h4>
+<p class="text-on-surface-variant text-sm line-clamp-2">Optimizing latency for global distributed applications using edge runtime and state storage.</p>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="relative h-64 mb-6 rounded-xl overflow-hidden glass-panel">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Abstract blue energy field representing data flow and digital connectivity in a futuristic dark setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJSbvyI-yaIAuJX9mB97Yy36TWbWcb5NpavVR3Vq_tTWRc0c4nxIqCJpzOIujxP0WV1Mn9opRaac6f58KArYYKZees-IXPOqw0WK3BeX1IHjc9ucOCGVPm5U9c_QDQS6NXZ1e7xjX0k6krvS42ljkbPwBAlY_5qrv-A4ayMKOVKwueYXfe-CewUD4pR6SOCQYwgKUnRQ44ht_81jjVlC8UsLRyMFhvS7oIMWQkl7y_VX5nHR3-W9sTl91it26o0ieQr9OMKA70-Fg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+</div>
+<div class="px-2">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-caps text-primary-container">Security</span>
+<span class="text-on-surface-variant text-sm">Dec 14</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-white mb-3 group-hover:text-primary-container transition-colors">Cyber Sentinel CTF</h4>
+<p class="text-on-surface-variant text-sm line-clamp-2">Our annual capture-the-flag tournament. Penetration testing and defensive security challenges.</p>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="relative h-64 mb-6 rounded-xl overflow-hidden glass-panel">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Professional data center with glowing blue server racks and symmetrical corridor perspective" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG9-Rq5CjVULabezmwL4Mloc1PdAeR2sGkKN7HU9tSe_T2V46qqa8RjdOb62yn1iRMDNSnaoVB45fqdM9Em2tcnAJurrhUtWp9R1Ej4agCAtxCRTW41hpV_sDeiB672REdttt3SENFAGKd5mFfm8pxELpaZqCzTvdbogXUur4ht8DVjHTx3Jkrh2rq9b0hG6uq67hWSfkb9R8Tm-ETpBxCIyv9zEJ-HBXzxYq6iht8gc-0LhqneDUGnh7aOVOu5UfG6JZ1INQWNyY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60"></div>
+</div>
+<div class="px-2">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-caps text-primary-container">FinTech</span>
+<span class="text-on-surface-variant text-sm">Jan 08</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-white mb-3 group-hover:text-primary-container transition-colors">Algorithm Trading Lab</h4>
+<p class="text-on-surface-variant text-sm line-clamp-2">Building high-frequency trading bots using Python and low-latency market APIs.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-surface-container-low py-stack-lg border-y border-white/5">
+<div class="max-w-7xl mx-auto px-margin-x">
+<div class="text-center mb-16">
+<span class="font-label-caps text-secondary tracking-[0.2em] uppercase mb-4 block">Archive</span>
+<h2 class="font-headline-lg text-headline-lg text-white">Legacy of <span class="text-primary-container">Innovation</span></h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="aspect-square rounded-lg overflow-hidden relative group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A crowd of students collaborating on laptops in a high-tech university lab with blue lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALsTLMKgHCglJnhnYEtNltfNbmEPlw_s-AcGJXgq7rp75_9jDnTw5KKJ7VQgn-Vqgk9PBMRxwWkfM4oWQXq7ARX6OKpjhVizIdzh2XaxB-IXPPLtk5z8V6JNp8-xm9lSuCmcc_16xUKiQYzAHRLgcYixxiNgghoen4ZeK7-I2z142twq2TFqUsCklMl8OCp9l0FzBVh2xuybi5VrJjNZyZmO5mYRuwT-NMqgJIJY8HrFfCOpjoc0btQ_em3lcHmLrZZGGMN4Ye6wA"/>
+<div class="absolute inset-0 bg-primary-container/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="text-white font-bold">Hack 2023</span>
+</div>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden relative group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Diverse group of tech enthusiasts presenting a project on a large digital screen in a modern workspace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3okrGfRIq7UYsU9myRiYVCs3Bi1DKW4U6CPeiKn6EK7fO-UUD6TztE0iYxNIaaspsh31N9KgISncc5U5ivAgz0g5d22NW7GPwzsE149WeMvauVMSQc2D947OBkVBhWD287fbL4TdySsNbip3JGLdqp8jSwwjbvUWjl01Pi5qMsF3U3YA-H51YLED4E-2VE1HGvW-nb5Yx07JKreHzW4jEycXqkU4AClw08W0RpdPb7_Gb6UhZOZRdD0dJO4YExfrQO5uBcCAR7K4"/>
+<div class="absolute inset-0 bg-primary-container/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="text-white font-bold">Demo Day</span>
+</div>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden relative group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Speaker at a tech conference with a large neon TechnoMinds logo in the background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkQdmXJVoQi3dn4leeGpvk8-u0UMYvPK3LDd4jXl7ydLrFvv3gn88k1C3Pd7F7aVOrfmYzrzImTtfzDAw0tjgiS08qETCLeYMUtjlIJzluKyoD346aXbGKY14Ij7FPb8i5C_WjDbAr-RlG82LzWfTPhyW-vtZugSUeN0jbOgy75Mh0GD55fsnw3g_y32ruO5nzgmWWXyD0mxWfTjFwyXYV4jhAIQMPg3-LS8P9aKZzWvDeKIBVYKPPJ9-QGYYpR_AoArCxJ6OXXkw"/>
+<div class="absolute inset-0 bg-primary-container/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="text-white font-bold">Summit V</span>
+</div>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden relative group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Action shot of engineers high-fiving in front of a robot arm during a successful workshop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcKfqyXxyWLYfISB4s9oPpeC0BXaxbC8rAMLmczE45CqPSsKDftexfAflqO69wlm_zzVKopO-vjyebMfDXslD5r13g_g2k4RHNv5wVbw0v9WPUHEoSfPRSQpsKvWjVOlaRRq6RhELrNXzbmEiPcZIXytZPeOOgoV5CbcRA6sMcfb9spvlOKXZFMo9lbq-wnX8xaOhDDo6hdUhHALPMVqEdKpchf7TRs2-74irpohYjzj7_cKi6geKYpSkAitDyDDZVlxm1voDl0zc"/>
+<div class="absolute inset-0 bg-primary-container/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="text-white font-bold">Bot Lab</span>
+</div>
+</div>
+</div>
+<div class="mt-16 flex justify-center">
+<div class="flex gap-16 md:gap-32">
+<div class="text-center">
+<div class="text-4xl font-black text-white mb-2">50+</div>
+<div class="font-label-caps text-on-surface-variant">Events Hosted</div>
+</div>
+<div class="text-center">
+<div class="text-4xl font-black text-white mb-2">3.2k</div>
+<div class="font-label-caps text-on-surface-variant">Attendees</div>
+</div>
+<div class="text-center">
+<div class="text-4xl font-black text-white mb-2">$40k</div>
+<div class="font-label-caps text-on-surface-variant">Prizes Awarded</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-7xl mx-auto px-margin-x py-stack-lg">
+<div class="glass-panel p-12 rounded-2xl border border-primary-container/20 text-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-container to-transparent"></div>
+<h2 class="font-headline-lg text-headline-lg text-white mb-6">Never miss a <span class="text-primary-container">Byte</span> of news.</h2>
+<p class="text-on-surface-variant font-body-md mb-8 max-w-xl mx-auto">Get early access to event registrations, exclusive workshops, and the latest tech insights delivered to your inbox.</p>
+<div class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+<input class="flex-1 bg-surface-container-high border-b border-white/20 focus:border-primary-container outline-none px-6 py-3 text-white rounded-lg transition-all focus:ring-1 focus:ring-primary-container/30" placeholder="Enter your terminal email..." type="email"/>
+<button class="bg-primary-container text-on-primary-container px-8 py-3 rounded-lg font-bold hover:shadow-[0_0_20px_rgba(0,242,255,0.4)] transition-all">Connect</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full border-t border-white/10 bg-slate-950/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-8 py-12 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex flex-col gap-2">
+<div class="text-lg font-bold text-cyan-400">TechnoMinds</div>
+<p class="font-space-grotesk text-sm text-slate-500">© 2024 TechnoMinds. Engineering the Future.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-space-grotesk text-sm text-slate-500 hover:text-cyan-300 hover:underline transition-colors duration-200" href="javascript:void(0);">LinkedIn</a>
+<a class="font-space-grotesk text-sm text-slate-500 hover:text-cyan-300 hover:underline transition-colors duration-200" href="javascript:void(0);">GitHub</a>
+<a class="font-space-grotesk text-sm text-slate-500 hover:text-cyan-300 hover:underline transition-colors duration-200" href="javascript:void(0);">Instagram</a>
+<a class="font-space-grotesk text-sm text-cyan-400 font-bold hover:text-cyan-300 hover:underline transition-colors duration-200" href="javascript:void(0);">Newsletter</a>
+</div>
+</div>
+</footer>
+</body></html>
